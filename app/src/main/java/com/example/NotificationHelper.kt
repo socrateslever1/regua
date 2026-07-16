@@ -15,6 +15,7 @@ object NotificationHelper {
 
     const val ACTION_TOGGLE_VISIBILITY = "br.com.reguafoco.action.TOGGLE_VISIBILITY"
     const val ACTION_TOGGLE_LOCK = "br.com.reguafoco.action.TOGGLE_LOCK"
+    const val ACTION_TOGGLE_MODE = "br.com.reguafoco.action.TOGGLE_MODE"
     const val ACTION_STOP = "br.com.reguafoco.action.STOP"
 
     fun createNotificationChannel(context: Context) {
@@ -34,7 +35,8 @@ object NotificationHelper {
     fun buildNotification(
         context: Context,
         isHidden: Boolean,
-        isLocked: Boolean
+        isLocked: Boolean,
+        mode: Int
     ): Notification {
         // Intent to open MainActivity when clicking notification
         val contentIntent = Intent(context, MainActivity::class.java).apply {
@@ -69,6 +71,17 @@ object NotificationHelper {
             PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
         )
 
+        // Action: Toggle Mode
+        val toggleModeIntent = Intent(context, OverlayService::class.java).apply {
+            action = ACTION_TOGGLE_MODE
+        }
+        val pendingToggleMode = PendingIntent.getService(
+            context,
+            4,
+            toggleModeIntent,
+            PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
+        )
+
         // Action: Stop Service
         val stopIntent = Intent(context, OverlayService::class.java).apply {
             action = ACTION_STOP
@@ -82,10 +95,21 @@ object NotificationHelper {
 
         val visibilityActionTitle = if (isHidden) "Mostrar" else "Ocultar"
         val lockActionTitle = if (isLocked) "Desbloquear" else "Bloquear"
+        
+        val modeText = when (mode) {
+            0 -> "Destaque"
+            1 -> "Janela"
+            2 -> "Ultra Foco"
+            else -> "Destaque"
+        }
+        val lockText = if (isLocked) "Bloqueada" else "Arrastável"
+        val visibilityText = if (isHidden) "Oculta" else "Visível"
+        
+        val notificationContent = "Modo: $modeText ($visibilityText) • $lockText"
 
         return NotificationCompat.Builder(context, CHANNEL_ID)
             .setContentTitle(context.getString(R.string.notification_title))
-            .setContentText(context.getString(R.string.notification_text))
+            .setContentText(notificationContent)
             // Using standard android system icons for simplicity and reliability
             .setSmallIcon(android.R.drawable.ic_menu_compass)
             .setContentIntent(pendingContentIntent)
@@ -98,6 +122,11 @@ object NotificationHelper {
                 if (isHidden) android.R.drawable.ic_menu_view else android.R.drawable.ic_menu_close_clear_cancel,
                 visibilityActionTitle,
                 pendingToggleVisibility
+            )
+            .addAction(
+                android.R.drawable.ic_menu_compass,
+                "Mudar Modo",
+                pendingToggleMode
             )
             .addAction(
                 android.R.drawable.ic_menu_manage,

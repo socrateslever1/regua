@@ -45,18 +45,23 @@ class OverlayService : Service() {
         NotificationHelper.createNotificationChannel(this)
 
         // Start foreground immediately with default or empty state
-        val notification = NotificationHelper.buildNotification(this, isHidden, isLocked)
+        val notification = NotificationHelper.buildNotification(this, isHidden, isLocked, lastConfig?.mode ?: 0)
         startForeground(NotificationHelper.NOTIFICATION_ID, notification)
 
         // Observe preferences
         scope.launch {
             prefs.overlayConfigFlow.collect { config ->
+                val prevLocked = isLocked
+                val prevMode = lastConfig?.mode
                 lastConfig = config
                 isLocked = config.positionLocked
                 
                 if (config.rulerEnabled) {
                     overlayManager.updateConfig(config, isHidden)
-                    updateNotification()
+                    // Only update the notification when states that actually affect its display change
+                    if (prevLocked != isLocked || prevMode != config.mode) {
+                        updateNotification()
+                    }
                 } else {
                     stopSelf()
                 }
@@ -85,6 +90,13 @@ class OverlayService : Service() {
                     val currentLocked = lastConfig?.positionLocked ?: false
                     prefs.updatePositionLocked(!currentLocked)
                     triggerVibration()
+                }
+            }
+            NotificationHelper.ACTION_TOGGLE_MODE -> {
+                scope.launch {
+                    val currentMode = lastConfig?.mode ?: 0
+                    val nextMode = (currentMode + 1) % 3
+                    prefs.updateMode(nextMode)
                 }
             }
             NotificationHelper.ACTION_STOP -> {
@@ -151,7 +163,7 @@ class OverlayService : Service() {
     }
 
     private fun updateNotification() {
-        val notification = NotificationHelper.buildNotification(this, isHidden, isLocked)
+        val notification = NotificationHelper.buildNotification(this, isHidden, isLocked, lastConfig?.mode ?: 0)
         val notificationManager = getSystemService(Context.NOTIFICATION_SERVICE) as android.app.NotificationManager
         notificationManager.notify(NotificationHelper.NOTIFICATION_ID, notification)
     }

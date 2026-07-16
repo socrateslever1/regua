@@ -69,13 +69,13 @@ class OverlayManager(
     private var quickSettingsParams: WindowManager.LayoutParams? = null
 
     // Current State
-    private var config: OverlayConfig? = null
-    private var isHidden = false
-    private var showQuickSettings = false
-    private var isDragging = false
+    private var config by mutableStateOf<OverlayConfig?>(null)
+    private var isHidden by mutableStateOf(false)
+    private var showQuickSettings by mutableStateOf(false)
+    private var isDragging by mutableStateOf(false)
 
     // Position Y of the top of the ruler
-    private var currentRulerY = 250f
+    private var currentRulerY by mutableStateOf(250f)
 
     private val handleWidthPx: Int
     private val handleHeightPx: Int
@@ -107,8 +107,6 @@ class OverlayManager(
             // Update layouts and renderers
             updateRulerLayout()
             updateHandleLayout()
-            rulerView?.setContent { RulerContent() }
-            handleView?.setContent { HandleContent() }
         }
 
         if (showQuickSettings) {
@@ -116,7 +114,6 @@ class OverlayManager(
                 createQuickSettingsView()
             } else {
                 updateQuickSettingsLayout()
-                quickSettingsView?.setContent { QuickSettingsContent() }
             }
         } else {
             removeQuickSettingsView()
@@ -202,7 +199,6 @@ class OverlayManager(
                     } else {
                         removeQuickSettingsView()
                     }
-                    handleView?.setContent { HandleContent() }
                 }
                 return true
             }
@@ -230,7 +226,6 @@ class OverlayManager(
                     initialTouchY = event.rawY
                     initialParamsY = handleParams?.y ?: 0
                     isDragging = true
-                    handleView?.setContent { HandleContent() }
                     true
                 }
                 MotionEvent.ACTION_MOVE -> {
@@ -256,13 +251,11 @@ class OverlayManager(
                             }
                         }
 
-                        // Update ruler position accordingly
+                        // Update ruler position accordingly (using bottom shift calculation)
                         val rulerHeightPx = (config?.height ?: 80) * density
-                        currentRulerY = clampedHandleY + (handleHeightPx / 2f) - (rulerHeightPx / 2f)
+                        currentRulerY = clampedHandleY - rulerHeightPx + (handleHeightPx * 0.4f)
                         
                         updateRulerLayout()
-                        rulerView?.setContent { RulerContent() }
-                        onPositionChanged(currentRulerY)
                         
                         if (showQuickSettings) {
                             updateQuickSettingsLayout()
@@ -272,7 +265,7 @@ class OverlayManager(
                 }
                 MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> {
                     isDragging = false
-                    handleView?.setContent { HandleContent() }
+                    onPositionChanged(currentRulerY) // Persist position to disk only when drag completes
                     true
                 }
                 else -> false
@@ -393,7 +386,8 @@ class OverlayManager(
     private fun calculateHandleY(): Float {
         val density = context.resources.displayMetrics.density
         val rulerHeightPx = (config?.height ?: 80) * density
-        return currentRulerY + (rulerHeightPx / 2f) - (handleHeightPx / 2f)
+        // Position the handle slightly lower so it sits at the bottom area of the ruler, out of the text's way
+        return currentRulerY + rulerHeightPx - (handleHeightPx * 0.4f)
     }
 
     private fun getRulerColor(): Color {
@@ -520,9 +514,9 @@ class OverlayManager(
         Box(
             modifier = Modifier
                 .fillMaxSize()
-                .shadow(if (isDragging) 6.dp else 3.dp, shape)
+                .shadow(if (isDragging) 6.dp else 1.dp, shape)
                 .clip(shape)
-                .background(if (isHidden) Color.Gray.copy(alpha = 0.7f) else handleColor)
+                .background(if (isHidden) Color.Gray.copy(alpha = 0.5f) else handleColor.copy(alpha = if (isDragging) 0.90f else 0.30f))
                 .padding(4.dp),
             contentAlignment = Alignment.Center
         ) {
@@ -534,7 +528,7 @@ class OverlayManager(
                 Icon(
                     imageVector = if (isLocked) Icons.Default.Lock else Icons.Default.DragHandle,
                     contentDescription = "Handle",
-                    tint = Color.White,
+                    tint = Color.White.copy(alpha = if (isDragging) 0.95f else 0.45f),
                     modifier = Modifier.size(24.dp)
                 )
                 
