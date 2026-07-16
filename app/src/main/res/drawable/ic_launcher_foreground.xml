@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    
+    <!-- Transparent overlay shadow -->
+    <path
+        android:fillColor="#15000000"
+        android:pathData="M 16,36 h 76 v 38 H 16 Z" />
+
+    <!-- Reading Ruler highlighted strip (Yellow focus zone) -->
+    <path
+        android:fillColor="#FFF176"
+        android:pathData="M 20,40 h 68 v 28 H 20 Z" />
+
+    <!-- Contrast top line of the ruler -->
+    <path
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="2"
+        android:pathData="M 20,40 h 68" />
+
+    <!-- Contrast bottom line of the ruler -->
+    <path
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="2"
+        android:pathData="M 20,68 h 68" />
+
+    <!-- Ruler tick marks -->
+    <path
+        android:strokeColor="#000000"
+        android:strokeWidth="1.5"
+        android:pathData="M 26,40 v 6 M 34,40 v 4 M 42,40 v 6 M 50,40 v 4 M 58,40 v 6 M 66,40 v 4 M 74,40 v 6 M 82,40 v 4" />
+    <path
+        android:strokeColor="#000000"
+        android:strokeWidth="1.5"
+        android:pathData="M 26,68 v -6 M 34,68 v -4 M 42,68 v -6 M 50,68 v -4 M 58,68 v -6 M 66,68 v -4 M 74,68 v -6 M 82,68 v -4" />
+
+    <!-- Concentric Target/Focus circle in the center representing concentrated view -->
+    <path
+        android:strokeColor="#FFD54F"
+        android:strokeWidth="2.5"
+        android:pathData="M 54,34 A 20,20 0 1 1 53.9,34 Z" />
+    
+    <!-- Outer Focus crosshairs -->
+    <path
+        android:strokeColor="#FFD54F"
+        android:strokeWidth="2"
+        android:pathData="M 54,28 v 4 M 54,76 v 4 M 28,54 h 4 M 76,54 h 4" />
+
+</vector>

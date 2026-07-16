@@ -1,0 +1,6 @@
+{
+  "name": "Régua Foco",
+  "description": "Aplicativo de régua de leitura flutuante para ajudar na concentração e leitura.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

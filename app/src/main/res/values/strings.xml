@@ -1,0 +1,80 @@
+<resources>
+    <string name="app_name">Régua Foco</string>
+    <string name="app_desc">Destaque a linha que está lendo em livros, PDFs, navegadores e outros aplicativos.</string>
+    
+    <!-- Permissions -->
+    <string name="permission_granted">Permissão concedida</string>
+    <string name="permission_needed">Permissão necessária</string>
+    <string name="allow_overlay">Permitir sobreposição</string>
+    <string name="allow_notifications">Permitir notificações</string>
+    
+    <!-- Controls -->
+    <string name="activate_ruler">Ativar régua</string>
+    <string name="deactivate_ruler">Desativar régua</string>
+    <string name="restore_default">Restaurar padrão</string>
+    <string name="ruler_preview">Pré-visualização</string>
+    <string name="quick_settings">Ajustes Rápidos</string>
+    
+    <!-- How to use -->
+    <string name="how_to_use_title">Como usar</string>
+    <string name="how_to_use_step1">1. Ative a régua usando o botão acima.</string>
+    <string name="how_to_use_step2">2. Abra seu aplicativo de leitura (Kindle, Play Livros, PDF, etc.).</string>
+    <string name="how_to_use_step3">3. Arraste a alça lateral para acompanhar o texto.</string>
+    
+    <!-- Customization -->
+    <string name="customization_title">Personalização</string>
+    <string name="ruler_mode">Modo da Régua</string>
+    <string name="mode_highlight">Modo Destaque</string>
+    <string name="mode_focus_window">Modo Janela de Foco</string>
+    <string name="ruler_height">Altura da Régua</string>
+    <string name="ruler_opacity">Opacidade da Régua</string>
+    <string name="dim_intensity">Intensidade do Escurecimento</string>
+    <string name="ruler_color">Cor da Régua</string>
+    <string name="corner_radius">Bordas Arredondadas</string>
+    <string name="handle_position">Posição da Alça</string>
+    <string name="handle_left">Esquerda</string>
+    <string name="handle_right">Direita</string>
+    <string name="contrast_border">Borda de Contraste</string>
+    <string name="theme_selection">Tema</string>
+    <string name="theme_light">Claro</string>
+    <string name="theme_dark">Escuro</string>
+    <string name="theme_system">Seguir Sistema</string>
+    
+    <!-- Onboarding -->
+    <string name="onboarding_title">Bem-vindo ao Régua Foco</string>
+    <string name="onboarding_step1">Concentre-se em uma linha de cada vez.</string>
+    <string name="onboarding_step2">Use sobre livros, PDFs, navegadores e aplicativos de estudo.</string>
+    <string name="onboarding_step3">A Régua Foco não lê, grava ou coleta o conteúdo da sua tela.</string>
+    <string name="onboarding_why_permission_title">Por que a permissão é necessária?</string>
+    <string name="onboarding_why_permission_desc">A permissão \"Exibir sobre outros aplicativos\" é necessária para que a régua visual apareça e acompanhe sua leitura enquanto você usa outros aplicativos como leitores de livros e PDFs.</string>
+    <string name="next">Avançar</string>
+    <string name="start">Começar</string>
+    
+    <!-- Privacy -->
+    <string name="privacy_title">Compromisso com sua Privacidade</string>
+    <string name="privacy_desc">O aplicativo Régua Foco foi desenvolvido com privacidade total por design:</string>
+    <string name="privacy_bullet1">Não captura a sua tela nem lê o conteúdo exibido.</string>
+    <string name="privacy_bullet2">Não grava informações ou históricos de leitura.</string>
+    <string name="privacy_bullet3">Não usa serviços de acessibilidade (AccessibilityService).</string>
+    <string name="privacy_bullet4">Não acessa seus arquivos pessoais, câmera ou microfone.</string>
+    <string name="privacy_bullet5">Não requer acesso à internet e não coleta telemetria.</string>
+    <string name="privacy_footer">Sua leitura é 100% privada e local.</string>
+    <string name="close">Fechar</string>
+
+    <!-- Colors -->
+    <string name="color_green">Verde suave</string>
+    <string name="color_yellow">Amarelo</string>
+    <string name="color_blue">Azul</string>
+    <string name="color_pink">Rosa</string>
+    <string name="color_purple">Roxo</string>
+    <string name="color_grey">Cinza</string>
+    
+    <!-- Notification -->
+    <string name="notification_channel_name">Régua de leitura ativa</string>
+    <string name="notification_channel_desc">Mantém o serviço da régua flutuante ativo em segundo plano.</string>
+    <string name="notification_title">Régua Foco está ativa</string>
+    <string name="notification_text">Toque para abrir as configurações ou use as ações abaixo.</string>
+    <string name="action_show_hide">Mostrar/Ocultar</string>
+    <string name="action_lock_unlock">Bloquear/Desbloquear</string>
+    <string name="action_close">Encerrar</string>
+</resources>
